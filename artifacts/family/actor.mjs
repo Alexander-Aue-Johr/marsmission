@@ -1854,6 +1854,32 @@ function compactSkin(skin2) {
     shape.d = shape.d.slice(0, end * 3);
   }
 }
+function prepareGlove(arm2) {
+  const open = arm2.hand.clone();
+  const palm = open.children[0];
+  const digits = palm.children.filter((child) => child.isGroup);
+  if (digits.length !== 5) throw new Error("Das Handschuhmodell ben\xF6tigt f\xFCnf Finger.");
+  const thumb = digits.pop();
+  for (const [i, knuckle] of digits.entries()) {
+    const tip = knuckle.children.find((child) => child.isGroup);
+    knuckle.rotation.z = -arm2.s * (0.068 + 0.018 * i);
+    tip.rotation.z = -arm2.s * (0.082 + 0.018 * i);
+  }
+  thumb.rotation.set(-1.04, 0, 0.095 * arm2.s);
+  combine(open);
+  combine(arm2.hand);
+  const surfaces = arm2.hand.children.filter((child) => child.isMesh);
+  for (const surface2 of surfaces) {
+    const posed = open.children.find((child) => child.material === surface2.material);
+    const target = surface2.geometry.morphAttributes;
+    target.position = [posed.geometry.attributes.position];
+    target.normal = [posed.geometry.attributes.normal];
+    surface2.updateMorphTargets();
+  }
+  arm2.setOpen = (weight) => {
+    for (const surface2 of surfaces) surface2.morphTargetInfluences[0] = weight;
+  };
+}
 async function createFather({ fitCrewSkin, compact = false } = {}) {
   const [asset, cloth2] = await Promise.all([readHead(), picture(suit_default)]);
   const skin2 = asset.parts.find((part) => part.name === "skin");
@@ -1888,7 +1914,7 @@ async function createFather({ fitCrewSkin, compact = false } = {}) {
   combine(pilot.tor, [head, ...pilot.arms.map((arm2) => arm2.base)]);
   for (const arm2 of pilot.arms) {
     combine(arm2.lower, [arm2.hand]);
-    combine(arm2.hand);
+    prepareGlove(arm2);
   }
   for (const leg2 of pilot.legs) combine(leg2.foot);
   combine(head.bust.getObjectByName("Brille"));

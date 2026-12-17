@@ -8,10 +8,10 @@
   <title>Marsmission</title>
   <link rel="stylesheet" href="./journey.css">
   <link rel="stylesheet" href="./journey-controls.css">
-<meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <link rel="license" href="./credits.txt">
-  </head>
+</head>
 <body data-journey data-phase="title">
   <main id="review-stage" aria-label="Mars"></main>
   <div id="matte" aria-hidden="true"></div>
@@ -94,7 +94,7 @@
   </div>
   <script type="module">
     try {
-      await import('./interior.mjs');
+      await import('./interior.mjs?v=8751f2ec-7971-499b-aaec-28ecedf23afc');
     } catch (error) {
       const problem = document.getElementById('problem');
       problem.hidden = false;
