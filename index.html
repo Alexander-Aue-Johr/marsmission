@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070a">
+  <link rel="icon" href="data:,">
+  <title>Marsmission</title>
+  <link rel="stylesheet" href="./journey.css">
+  <link rel="stylesheet" href="./journey-controls.css">
+<meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <link rel="license" href="./credits.txt">
+  </head>
+<body data-journey data-phase="title">
+  <main id="review-stage" aria-label="Mars"></main>
+  <div id="matte" aria-hidden="true"></div>
+  <div id="transition" aria-hidden="true"></div>
+  <div id="hud" hidden>
+    <div id="guidance" hidden>
+      <svg viewBox="0 0 36 36" id="bearing" aria-hidden="true">
+        <circle cx="18" cy="18" r="16.5"/>
+        <path d="M18 7l7 19-7-4-7 4Z"/>
+      </svg>
+      <span id="hint"></span><span id="metres"></span>
+    </div>
+    <button id="overview" hidden>Uhr von oben</button>
+    <div id="greeting" role="status" hidden></div>
+  </div>
+  <header id="utilities">
+    <span id="sim" hidden></span>
+    <button id="volume" aria-label="Ton aus" title="Ton aus">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/>
+        <path class="audible" d="M15.5 9Q18 12 15.5 15M18.5 6Q24 12 18.5 18"/>
+        <path class="silent" d="m16 9 6 6m0-6-6 6"/>
+      </svg>
+    </button>
+    <button id="expand" aria-label="Vollbild" title="Vollbild">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+    </button>
+    <button id="pause" aria-label="Pause" title="Pause (P)" hidden>
+      <svg viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="2.8"/></svg>
+    </button>
+  </header>
+  <section id="cover">
+    <div class="masthead">
+      <svg viewBox="0 0 51 35" aria-hidden="true">
+        <circle cx="25.5" cy="17.5" r="15.2" stroke="currentColor" fill="none"/>
+        <ellipse cx="25.5" cy="17.5" rx="26" ry="5.6" transform="rotate(-27 25.5 17.5)" stroke="currentColor" fill="none"/>
+        <circle cx="42" cy="5.5" r="2" fill="currentColor"/>
+      </svg>
+      Alexander Aue-Johr
+    </div>
+    <div class="landing">
+      <div class="kicker" id="eyebrow">Eine interaktive Reise</div>
+      <h1 id="heading">Marsmission</h1>
+      <div class="play-actions">
+        <button id="start" disabled><svg viewBox="0 0 24 24"><path d="M6 3.8 20 12 6 20.2Z"/></svg><span>Szene lädt …</span></button>
+        <button id="skip" hidden>Weiter</button>
+      </div>
+      <p role="status" id="sound-warning" hidden>Ton ist nicht verfügbar.</p>
+      <p id="portrait-advice">Im Querformat siehst du mehr von der Szene.</p>
+    </div>
+    <footer>
+      <button id="instructions">Steuerung</button>
+      <button id="privacy">Spielstatistik</button>
+    </footer>
+  </section>
+  <label id="stats-option" hidden>
+    <input id="statistics" type="checkbox" checked>
+    <span>Spielverlauf für eine Wiederholung an PostHog EU senden<br>
+      <small>Position, Blickrichtung, Spielereignisse und ungefähre Stadt</small>
+    </span>
+  </label>
+  <dialog id="panel" aria-labelledby="modal-heading">
+    <button id="close" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="modal-heading"></h2>
+    <section id="guide-body">
+      <h3>Maus &amp; Tastatur</h3>
+      <p>Mit WASD oder den Pfeiltasten gehst du in Blickrichtung. Ziehe mit der Maus oder klicke ins Bild für den freien Blick. Esc gibt die Maus frei. Das Mausrad zoomt, V zeigt die ganze Uhr, P pausiert.</p>
+      <h3>Touch</h3>
+      <p>Links gehen, rechts umsehen. Du kannst auch direkt über das Bild streichen. Zum Zoomen zwei Finger auseinander- oder zusammenziehen.</p>
+      <h3>Controller</h3>
+      <p>Links gehen, rechts umsehen. L1 oder L2 zoomt heraus, R1 oder R2 hinein. A startet die Reise, die Menütaste pausiert. Y oder Dreieck zeigt die ganze Uhr.</p>
+    </section>
+    <section id="privacy-body" hidden>
+      <p id="notice"></p>
+      <button class="plain" id="opt-out">Für diesen Besuch ausschalten</button>
+    </section>
+  </dialog>
+  <div id="problem" role="alert" hidden>
+    <p>Die Szene konnte nicht geladen werden.</p><small></small>
+    <button class="plain" onclick="location.reload()">Erneut versuchen</button>
+  </div>
+  <script type="module">
+    try {
+      await import('./interior.mjs');
+    } catch (error) {
+      const problem = document.getElementById('problem');
+      problem.hidden = false;
+      problem.querySelector('small').textContent = error.message;
+      console.error(error);
+    }
+  </script>
+</body>
+</html>
