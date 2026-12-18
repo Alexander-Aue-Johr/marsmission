@@ -1,0 +1,104 @@
+.journey-exploring,
+.journey-pads {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.journey-exploring {
+  cursor: grab;
+}
+
+.journey-exploring:active {
+  cursor: grabbing;
+}
+
+.journey-pads:not([hidden]) {
+  --pad-size: clamp(102px, 26vmin, 138px);
+  --pad-side: clamp(19px, 5vmin, 40px);
+  position: fixed;
+  z-index: 3;
+  left: calc(var(--pad-side) + env(safe-area-inset-left, 0px));
+  right: calc(var(--pad-side) + env(safe-area-inset-right, 0px));
+  bottom: calc(clamp(16px, 4.5vmin, 36px) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.journey-pad {
+  position: relative;
+  width: var(--pad-size);
+  height: var(--pad-size);
+  border-radius: 50%;
+  background: radial-gradient(circle, #14192018, #10162369 80%);
+  box-shadow: inset 0 0 0 1px #161a2459, 0 3px 20px #0000000e;
+  color: #fff5e3;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.journey-pad svg {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .8;
+}
+
+.journey-pad path {
+  stroke-width: 2;
+}
+
+.journey-pad span {
+  position: absolute;
+  inset: 33%;
+  box-sizing: border-box;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: #e8e4da85;
+  box-shadow: 0 1px 5px #0e101c4d;
+  pointer-events: none;
+  transition: transform 110ms ease-out;
+}
+
+.journey-pad-look span {
+  background: #14162270;
+  display: grid;
+  place-items: center;
+}
+
+.journey-pad-look span::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 43%;
+  height: 43%;
+  border: 1.5px solid currentColor;
+  border-radius: 80% 8%;
+  transform: rotate(45deg);
+}
+
+.journey-pad-look span::after {
+  content: '';
+  grid-area: 1 / 1;
+  width: 19%;
+  height: 19%;
+  background-color: currentColor;
+  border-radius: 50%;
+}
+
+.journey-pad.held {
+  background: radial-gradient(circle, #171d2794, #1d202c70 80%);
+  color: #ffcd94;
+}
+
+.journey-pad.held span {
+  transition: none;
+  background-color: #efb47591;
+}
