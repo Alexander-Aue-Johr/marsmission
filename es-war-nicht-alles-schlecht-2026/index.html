@@ -11,7 +11,7 @@
   <meta name="referrer" content="no-referrer">
   <link rel="stylesheet" href="./journey.css">
   <link rel="stylesheet" href="./journey-controls.css">
-  <link rel="stylesheet" href="./es-war-nicht-alles-schlecht-2026/silvester.css">
+  <link rel="stylesheet" href="./es-war-nicht-alles-schlecht-2026/silvester.css?v=2">
 </head>
 <body data-journey data-phase="title">
   <main id="review-stage" aria-label="Mars"></main>
@@ -30,6 +30,28 @@
       <span id="hint"></span><span id="metres"></span>
     </div>
     <button id="overview" hidden>Uhr von oben</button>
+    <div id="pony-picker" role="group" aria-label="Spielfigur wechseln">
+      <button type="button" aria-label="Twilight Sparkle" aria-keyshortcuts="1" title="Twilight Sparkle (1)">
+        <img src="./es-war-nicht-alles-schlecht-2026/crew/twilight.webp" alt="">
+        <kbd>1</kbd>
+      </button>
+      <button type="button" aria-label="Fluttershy" aria-keyshortcuts="2" title="Fluttershy (2)">
+        <img src="./es-war-nicht-alles-schlecht-2026/crew/fluttershy.webp" alt="">
+        <kbd>2</kbd>
+      </button>
+      <button type="button" aria-label="Pinkie Pie" aria-keyshortcuts="3" title="Pinkie Pie (3)">
+        <img src="./es-war-nicht-alles-schlecht-2026/crew/pinkie.webp" alt="">
+        <kbd>3</kbd>
+      </button>
+    </div>
+    <button id="pony-action" type="button" aria-keyshortcuts="Space">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19V5m-6 6 6-6 6 6"/>
+        <path d="M4 21h16"/>
+      </svg>
+      <span>Fliegen</span>
+      <kbd aria-hidden="true">Leertaste</kbd>
+    </button>
     <div id="greeting" role="status" hidden></div>
   </div>
   <header id="utilities">
@@ -82,16 +104,17 @@
     <h2 id="modal-heading"></h2>
     <section id="guide-body">
       <h3>Besatzung</h3>
-      <p>Du steuerst Twilight Sparkle. Fluttershy und Pinkie Pie begleiten dich.</p>
+      <p>Wähle ein Porträt oder drücke 1 für Twilight Sparkle, 2 für Fluttershy und 3 für Pinkie Pie. Beim Wechsel bleibst du an Ort und Stelle.</p>
+      <p>Mit der Leertaste hebst du ab und landest wieder. Im Flug steuerst du wie am Boden. Pinkie Pie springt mit der Leertaste besonders hoch.</p>
       <p><small>Ponymodelle von Poninnahka · Raumanzüge von Sindroom · My Little Pony von Hasbro</small></p>
       <h3>Radio</h3>
       <p>Geh zum Radio links neben der Uhr. Mit E, mit X am Controller oder per Tipp auf den Hinweis startest und pausierst du das Lied von extra 3.</p>
       <h3>Maus &amp; Tastatur</h3>
       <p>Mit WASD oder den Pfeiltasten gehst du in Blickrichtung. Ziehe mit der Maus oder klicke ins Bild für den freien Blick. Esc gibt die Maus frei. Das Mausrad zoomt, V zeigt die ganze Uhr, P pausiert.</p>
       <h3>Touch</h3>
-      <p>Links gehen, rechts umsehen. Du kannst auch direkt über das Bild streichen. Zum Zoomen zwei Finger auseinander- oder zusammenziehen.</p>
+      <p>Links bewegen, rechts umsehen. Tippe auf „Fliegen“, „Landen“ oder „Springen“. Zum Zoomen zwei Finger auseinander- oder zusammenziehen.</p>
       <h3>Controller</h3>
-      <p>Links gehen, rechts umsehen. L1 oder L2 zoomt heraus, R1 oder R2 hinein. A startet die Reise, die Menütaste pausiert. Y oder Dreieck zeigt die ganze Uhr.</p>
+      <p>Links bewegen, rechts umsehen. A oder Kreuz startet die Reise und lässt dich fliegen, landen oder springen. B oder Kreis wechselt das Pony. L1 oder L2 zoomt heraus, R1 oder R2 hinein. Die Menütaste pausiert. Y oder Dreieck zeigt die ganze Uhr.</p>
     </section>
     <section id="privacy-body" hidden>
       <p id="notice"></p>
@@ -105,7 +128,7 @@
   <script type="module">
     try {
       await import('./es-war-nicht-alles-schlecht-2026/countdown.mjs');
-      await import('./es-war-nicht-alles-schlecht-2026/interior.mjs');
+      await import('./es-war-nicht-alles-schlecht-2026/interior.mjs?v=2');
     } catch (error) {
       const problem = document.getElementById('problem');
       problem.hidden = false;

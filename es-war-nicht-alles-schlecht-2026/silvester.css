@@ -165,6 +165,104 @@ body:has(dialog[open]) #countdown { display: none }
 .journey-touch #radio-action kbd {
   display: none;
 }
+
+#pony-picker, #pony-action {
+  position: absolute;
+  bottom: max(5vh, 30px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  user-select: none;
+}
+#pony-picker { left: max(22px, env(safe-area-inset-left)) }
+#pony-picker button {
+  position: relative;
+  width: 52px;
+  min-height: 0;
+  aspect-ratio: 1;
+  border: 2px solid #fff1da59;
+  border-radius: 50%;
+  background: #191926db;
+  transition: border-color .15s, background-color .15s;
+}
+#pony-picker img {
+  width: 100%;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+}
+#pony-picker button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: #513942;
+  box-shadow: 0 0 0 3px #f8c67926, 0 0 18px #ffa95030;
+}
+#pony-picker kbd {
+  position: absolute;
+  bottom: -5px;
+  right: -3px;
+  width: 19px;
+  border: 1px solid #fff1da5c;
+  border-radius: 50%;
+  background: #171721;
+  font: 500 12px/19px Jost, sans-serif;
+}
+#pony-picker [aria-pressed="true"] kbd {
+  background: var(--gold);
+  color: #201718;
+}
+#pony-action {
+  right: max(22px, env(safe-area-inset-right));
+  border: 1px solid #ffc78599;
+  border-radius: 30px;
+  background: #17141bea;
+  padding: 11px 16px;
+  font-weight: 500;
+}
+#pony-action svg { color: var(--gold); width: 20px }
+#pony-action.landing path:first-child {
+  transform: translateY(24px) scaleY(-1);
+}
+#pony-action kbd {
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid #ffdfaa66;
+  font: 13px Jost, sans-serif;
+  color: var(--gold);
+}
+#pony-picker button:hover, #pony-action:hover { border-color: var(--gold) }
+.journey-touch :is(#pony-picker, #pony-action) kbd { display: none }
+.journey-touch #pony-action { right: max(16px, env(safe-area-inset-right)) }
+.journey-touch #pony-picker, .journey-touch #pony-action {
+  bottom: calc(clamp(102px, 26vmin, 138px) + 7vmin + env(safe-area-inset-bottom));
+}
+@media (max-width: 860px) {
+  #pony-action kbd { display: none }
+  #pony-picker { left: max(12px, env(safe-area-inset-left)); gap: 5px }
+  #pony-picker button { width: 42px }
+  #pony-action { padding: 10px 12px; gap: 5px; font-size: 15px }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  #pony-picker, .journey-touch #pony-picker {
+    left: 50%;
+    bottom: calc(23px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    gap: 3px;
+  }
+  #pony-picker button { width: clamp(34px, 10.5vw, 44px) }
+  #pony-action, .journey-touch #pony-action {
+    right: 50%;
+    bottom: calc(77px + env(safe-area-inset-bottom));
+    transform: translateX(50%);
+  }
+  #hud :is(#guidance, #radio-action) { bottom: max(140px, 18vh) }
+}
+@media (max-width: 380px) {
+  .journey-pads:not([hidden]) {
+    --pad-size: 26vw;
+    --pad-side: 3.5vw;
+  }
+}
 .journey-touch #radio-action {
   bottom: max(166px, 23vh);
 }
