@@ -1,0 +1,182 @@
+/* Fixed-width numerals keep the decimal comma still on every beat. */
+#countdown {
+  position: fixed;
+  z-index: 7;
+  top: max(17px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  color: #fff6de;
+  font-size: clamp(30px, min(5.2vw, 8.1vh), 87px);
+  text-shadow: 0 1px 5px #090706, 0 0 14px #000, 0 0 30px #f4a95136;
+}
+#countdown::before {
+  content: '';
+  position: absolute;
+  inset: -35% -28% -40%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #030307b0 0, #03030777 37%, transparent 70%);
+}
+#digits {
+  display: flex;
+  align-items: baseline;
+  font: 500 1em/1.1 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+#fraction { color: #ffce89; font-size: .79em; min-width: 1.12em }
+#countdown-label {
+  display: flex;
+  gap: 1.1em;
+  align-items: center;
+  white-space: nowrap;
+  text-indent: .27em;
+  letter-spacing: .27em;
+  font: 500 clamp(10px, .22em, 15px)/1.5 Jost, sans-serif;
+  text-transform: uppercase;
+  color: #ffd297;
+}
+#countdown-label::before, #countdown-label::after {
+  content: '';
+  height: 1px;
+  width: 3.6em;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+#countdown-label::after { transform: rotate(180deg) }
+.half #countdown-label::before, .half #countdown-label::after { opacity: .48 }
+#countdown.last-ten { color: #fff; font-size: clamp(40px, min(7vw, 10vh), 116px) }
+#countdown.midnight #digits { font-size: .7em; color: #ffdaaa }
+#midnight-sky { position: fixed; inset: 0; pointer-events: none; z-index: 1 }
+body:is([data-phase="finale"], [data-phase="end"]) #countdown,
+body:has(dialog[open]) #countdown { display: none }
+#greeting { top: max(115px, 17vh); text-wrap: balance }
+#cover .landing { padding-top: 6vh }
+#cover h1 { font-size: clamp(46px, min(9vw, 13vh), 120px) }
+#utilities.playing #volume.muted { border-color: #efb678; color: var(--gold) }
+#utilities.quiet:has(#volume.muted) { opacity: 1; pointer-events: auto }
+#utilities.quiet #volume.muted { visibility: visible; pointer-events: auto }
+@media (max-width: 760px) {
+  #countdown { top: max(12px, env(safe-area-inset-top)); font-size: min(6.7vw, 36px) }
+  #countdown.last-ten { font-size: min(7.5vw, 42px) }
+  #overview { width: 44px; height: 44px; padding: 0; font-size: 0 }
+  #overview::after { content: '◎'; font: 28px/1 sans-serif }
+  #overview[data-return]::after { content: '↩'; font-size: 21px }
+}
+@media (max-width: 635px) {
+  #utilities.playing { flex-direction: column; right: max(10px, env(safe-area-inset-right)) }
+  #overview { left: max(10px, env(safe-area-inset-left)) }
+  #countdown { font-size: 8.35vw }
+  #countdown.last-ten { font-size: 9vw }
+  #greeting { max-width: 67vw; top: max(91px, 11vh) }
+}
+@media (max-height: 500px) {
+  #countdown { top: max(6px, env(safe-area-inset-top)); font-size: min(5.5vw, 9.5vh) }
+  #countdown.last-ten { font-size: min(6vw, 11vh) }
+  #greeting { top: 21vh }
+}
+
+/* Keep the opt-out clear of the thumbsticks and radio action during autoplay. */
+@media (max-width: 1330px), (pointer: coarse) {
+  body[data-phase="clock"] #stats-option {
+    bottom: auto;
+    top: max(115px, 16vh);
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    width: max-content;
+    max-width: 68vw;
+    font-size: 12px;
+  }
+  body[data-phase="clock"]:has(.midnight) #stats-option { top: max(195px, 27vh) }
+}
+@media (max-width: 760px) {
+  #cover .masthead { visibility: hidden }
+  .midnight #countdown-label::before, .midnight #countdown-label::after { width: 1.5em }
+  body[data-phase="clock"] #stats-option { top: max(82px, 9.5vh) }
+  body[data-phase="clock"]:has(.midnight) #stats-option { top: max(166px, 20vh) }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #cover .masthead { visibility: hidden }
+  body[data-phase="clock"] #stats-option,
+  body[data-phase="clock"]:has(.midnight) #stats-option {
+    top: 62px;
+    left: 10px;
+    max-width: 33vw;
+    transform: none;
+    padding: .6em;
+  }
+}
+
+#cover h1, #eyebrow { text-wrap: balance }
+@media (max-width: 480px) {
+  #eyebrow { letter-spacing: .16em; font-size: clamp(9px, 2.6vw, 11px) }
+  #eyebrow::before { width: 1.8em }
+}
+
+#radio-action {
+  position: absolute;
+  bottom: max(5vh, 30px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 94vw;
+  width: max-content;
+  padding: 10px 18px;
+  text-align: left;
+  border: 1px solid #ffc78599;
+  border-radius: 20px;
+  background: linear-gradient(114deg, #302118f5, #13131af2);
+  box-shadow: 0 7px 30px #0006;
+  pointer-events: auto;
+  line-height: 1.3;
+}
+#radio-action:hover,
+#radio-action:focus-visible {
+  border-color: #ffdeac;
+  background: #422f23;
+}
+#radio-action svg {
+  color: var(--gold);
+  flex-shrink: 0;
+  width: 30px;
+}
+#radio-action strong {
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 500;
+}
+#radio-action small {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(12px, .87vw, 15px);
+  color: var(--gold);
+}
+#radio-action kbd {
+  padding: .25em .6em;
+  font: inherit;
+  color: var(--gold);
+  border: 1px solid #f0c79788;
+  border-radius: 7px;
+}
+#hud:has(#radio-action:not([hidden])) #guidance,
+.journey-touch #radio-action kbd {
+  display: none;
+}
+.journey-touch #radio-action {
+  bottom: max(166px, 23vh);
+}
+@media (max-width: 390px), (max-height: 550px) {
+  #radio-action {
+    gap: 8px;
+    padding: 9px 13px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .journey-touch #radio-action {
+    bottom: max(18px, env(safe-area-inset-bottom));
+    max-width: 48vw;
+  }
+}
